@@ -5,7 +5,8 @@ MODELS = Registry("MODELS")
 from .CNTFET.cntfet import CNTFET  # noqa: F401
 from .HFET.hfet import HFET  # noqa: F401
 from .NMOS.nmos import NMOS  # noqa: F401
-from .DiamondFET.diamondfet import DiamondFET
+from .DiamondFET.diamondfet import DiamondFET # noqa: F401
+from .NanosheetFET.nanosheet_fet import NanosheetFET # noqa: F401
 
 
 def create_model_config():

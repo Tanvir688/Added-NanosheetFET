@@ -4,21 +4,27 @@ import numpy as np
 
 
 class DBHelper:
-    def __init__(self, mongo_host='0.0.0.0', mongo_port=20502, db_name='transistors'):
+    def __init__(self, mongo_host='127.0.0.1', mongo_port=27017, db_name='transistors'):
         """Initializes the connection to MongoDB."""
-        username = 'FETDB'
-        password = 'FET0B123!'
+        # Default to no auth for local dev unless specified (can be enhanced to read from env)
+        username = None 
+        password = None
         auth_source = 'transistors'
 
-        # Connection string
-        self.client = MongoClient(
-            host=mongo_host,
-            port=mongo_port,
-            username=username,
-            password=password,
-            authSource=auth_source,
-            authMechanism='SCRAM-SHA-256'
-        )
+        if username and password:
+            self.client = MongoClient(
+                host=mongo_host,
+                port=mongo_port,
+                username=username,
+                password=password,
+                authSource=auth_source,
+                authMechanism='SCRAM-SHA-256'
+            )
+        else:
+            self.client = MongoClient(
+                host=mongo_host,
+                port=mongo_port
+            )
         self.db = self.client[db_name]
         self.fs = GridFS(self.db)  # Note: You might not need GridFS anymore
         self.collection = self.db['devices']
